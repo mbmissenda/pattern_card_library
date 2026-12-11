@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern card library</title>
+<meta name="claude:search" content="An interactive filing cabinet of assessment redesign pattern cards for faculty. Open a drawer for a course setting, flip through index cards showing an original and redesigned assessment, steps to adapt it, and a rubric row to swap. Each card can be printed or its rubric row copied. Resembles a card catalog or recipe file.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, practical faculty workroom. IDEA a steel filing cabinet of index cards. PICTURE the cabinet with three labelled drawers; the open drawer's cards fan out beside it. COLOUR navy steel cabinet, white ruled index cards, teal for the redesign, red index-card rule. TYPE Source Serif for prompts, Source Sans for UI, typewriter only on drawer labels. LAYOUT cabinet left and sticky, cards right; stacked on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#e9edf2,#0f141b);--ink:light-dark(#1c2430,#e6e9ee);--mute:light-dark(#566170,#9aa5b3);--steel:light-dark(#1b365d,#24395a);--steel2:light-dark(#244472,#2e4770);--steelEdge:light-dark(#11253f,#0b1626);--card:light-dark(#ffffff,#1a2029);--rule:light-dark(#c7d6ea,#2a3546);--red:light-dark(#c8424a,#e0767c);--acc:light-dark(#0f6e6a,#5ec9c1);--accbg:light-dark(#e2f2f0,#15312f);--soft:light-dark(#f3f5f8,#212833);--line:light-dark(#d6dce4,#2e3744);--label:light-dark(#f6f1e3,#d9d2bf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding:clamp(28px,4vw,52px) max(5vw,16px) 8px;max-width:1240px;margin:0 auto}
+.top h1{font-size:clamp(32px,5vw,48px);line-height:1.05;color:var(--steel);text-wrap:balance}
+:root:not([data-theme=light]) .top h1{color:light-dark(#1b365d,#c9d8f0)}
+.top p{max-width:64ch;color:var(--mute);margin:10px 0 0;font-size:17px}
+.how{display:flex;flex-wrap:wrap;gap:8px 20px;margin:16px 0 0;padding:0;list-style:none;font-size:15px}
+.how li{display:flex;gap:8px;align-items:center}
+.how b{width:24px;height:24px;border-radius:50%;background:var(--accbg);color:var(--acc);display:grid;place-items:center;font-size:13px;flex:none}
+</style>
+<header class="top">
+<h1>Pattern card library</h1>
+<p>Redesign ideas for assessments your scan flagged. Open the drawer for your course setting, find a card close to your assessment, and use it as a model.</p>
+<ol class="how"><li><b>1</b>Open your setting's drawer</li><li><b>2</b>Match your scan result and assessment type</li><li><b>3</b>Adapt the redesign and swap the rubric row</li></ol>
+</header>
+
+<style>
+.room{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(20px,3vw,40px);max-width:1240px;margin:0 auto;padding:20px max(5vw,16px) 48px;align-items:start}
+.cab{position:sticky;top:20px;background:var(--steel);border-radius:10px 10px 4px 4px;padding:14px 14px 0;box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 18px 30px -18px rgba(10,20,40,.6)}
+.cab::after{content:"";display:block;height:14px;margin:0 -14px;background:var(--steelEdge);border-radius:0 0 4px 4px}
+.drawer{display:block;width:100%;text-align:center;background:var(--steel2);border:0;border-radius:6px;margin:0 0 12px;padding:18px 14px 16px;cursor:pointer;box-shadow:inset 0 -3px 0 var(--steelEdge),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .25s ease,box-shadow .25s ease}
+.drawer:hover{transform:translateY(-2px)}
+.drawer[aria-pressed=true]{transform:scale(1.05) translateY(4px);box-shadow:0 10px 18px -8px rgba(0,0,0,.55),inset 0 -3px 0 var(--steelEdge),inset 0 1px 0 rgba(255,255,255,.2)}
+.tag{display:block;margin:0 auto 12px;max-width:200px;background:var(--label);color:#2b2a26;border:2px solid #9aa3ad;border-radius:3px;padding:6px 8px;font:15px/1.25 "Special Elite","Courier New",monospace}
+.tag small{display:block;font-size:12px;color:#5d5a52}
+.handle{display:block;margin:0 auto;width:96px;height:14px;border-radius:0 0 10px 10px;background:linear-gradient(#c9ced6,#8f97a3);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+@media(max-width:860px){.room{grid-template-columns:minmax(0,1fr)}.cab{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 10px 0}.cab::after{grid-column:1/-1}.drawer{margin:0 0 10px;padding:12px 6px}.tag{font-size:13px;margin-bottom:8px}.handle{width:54px;height:10px}}
+</style>
+<div class="room">
+<nav class="cab" id="cab" aria-label="Course setting drawers"></nav>
+
+<style>
+.tray{min-height:420px}
+.trayhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin-bottom:12px}
+.trayhead h2{font-size:clamp(22px,3vw,28px);color:var(--ink)}
+.count{color:var(--mute);font-size:15px;white-space:nowrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 0;margin-bottom:-1px;scrollbar-width:thin}
+.tabs button{flex:none;border:1px solid var(--line);border-bottom:0;background:var(--soft);border-radius:8px 8px 0 0;padding:8px 14px;min-height:40px;font-size:14px;color:var(--mute);cursor:pointer}
+.tabs button[aria-current=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:inset 0 3px 0 var(--red)}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;scrollbar-width:none;border-top:1px solid var(--line);padding-top:16px}
+.deck::-webkit-scrollbar{display:none}
+.nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px}
+.nav button,.act button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
+.nav button:disabled{opacity:.4;cursor:default}
+</style>
+<section class="tray" aria-live="polite">
+<div class="trayhead"><h2 id="trayTitle"></h2><span class="count" id="count"></span></div>
+<div class="tabs" id="tabs" role="tablist" aria-label="Cards in this drawer"></div>
+<div class="deck" id="deck"></div>
+<div class="nav"><button type="button" id="prev" aria-label="Previous card">&larr; Previous</button><button type="button" id="next" aria-label="Next card">Next &rarr;</button></div>
+</section>
+</div>
+
+<style>
+.card{flex:0 0 100%;scroll-snap-align:start;background:var(--card);border-radius:6px;padding:0 clamp(18px,3vw,32px) clamp(18px,3vw,28px);box-shadow:0 1px 0 var(--line),0 14px 28px -20px rgba(10,20,40,.45);border:1px solid var(--line)}
+.chead{margin:0 calc(-1*clamp(18px,3vw,32px)) 16px;padding:22px clamp(18px,3vw,32px) 12px;border-bottom:2px solid var(--red);background:linear-gradient(var(--rule),var(--rule)) 0 10px/100% 1px no-repeat}
+.from{font-size:13px;color:var(--mute);margin:0 0 2px}
+.card h3{font-size:clamp(26px,4vw,34px);line-height:1.08;color:var(--ink)}
+.pat{color:var(--mute);font-size:17px;margin:6px 0 0}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.act button{min-height:38px;font-size:14px}
+.look{background:var(--soft);border-radius:8px;padding:10px 14px;margin-bottom:18px}
+.look p{margin:0 0 6px;font-size:13px;color:var(--mute)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills span{background:var(--accbg);color:var(--acc);font-size:13px;padding:3px 10px;border-radius:6px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-bottom:20px}
+.box{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.box.new{border:2px solid var(--acc)}
+.lab{font-size:13px;color:var(--mute);margin:0 0 6px}
+.box.new .lab{color:var(--acc)}
+.txt{margin:0;font:15px/1.6 "Source Serif 4",Georgia,serif}
+.card h4{font-size:17px;margin:0 0 10px;font-weight:600}
+.steps{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;font-size:15px}
+.steps b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accbg);color:var(--acc);display:grid;place-items:center;font-size:13px}
+.lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px;margin-bottom:16px}
+.lv div{background:var(--soft);border-radius:8px;padding:8px 12px;font-size:14px}
+.lv span{display:block;font-size:12px;color:var(--mute)}
+.fit{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:22px;font-size:15px;transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--mute);font-size:14px}
+@media print{
+  @page{margin:.6in}
+  body{background:#fff;color:#000}
+  .top,.cab,.trayhead,.tabs,.nav,.act,footer,.toast{display:none!important}
+  .room{display:block;padding:0}
+  .deck{display:block;overflow:visible;border:0;padding:0}
+  .card{box-shadow:none;border:1px solid #999;break-inside:avoid;margin:0 0 18px;background:#fff}
+  body.one .card:not(.pick){display:none}
+  .chead{background:none}
+}
+</style>
+<footer>NDMU AI Faculty Learning Community · Module 3: Assessment and feedback. Examples are adapted from participants' course topics.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const S={async:{name:'Online asynchronous',sub:'Discussion, journals, projects'},hybrid:{name:'Online hybrid',sub:'Live sessions plus online work'},inperson:{name:'In person',sub:'Classroom, lab, and clinic'}};
+const cards=[
+{set:'async',from:'Materia Medica II · pharmacology of herbs',title:'Verify, then build',pat:'Students check an AI-drafted monograph against trusted sources before writing their own section.',
+look:['Your scan marked it automatable','Online asynchronous','Monograph, fact sheet, or research summary'],
+before:'Write a monograph for your assigned herb covering constituents, actions, indications, safety, and drug interactions.',
+after:'Start with the AI-drafted monograph for your herb (provided). Using the two assigned sources, mark each claim Confirmed, Partly supported, or Not supported, and note where you found it. Correct anything not supported. Then write the one section the draft left out, and end with two plain-language sentences telling a client the most important safety point.',
+steps:[['Create one AI draft per herb.','Your AI-generated course bullet lists can be the starting point. Check each draft yourself and note two or three weak claims (or plant them) so you have an answer key.'],['Assign two trusted sources per herb,','such as a pharmacopoeia monograph and one review article, so students with little pharmacology background aren’t searching the literature alone.'],['Swap one rubric row,','as shown below. Your answer key makes this row quick to grade.']],
+rm:['Monograph completeness.','Includes all required sections.'],
+add:['Verifies and corrects.','Marks each claim with a cited source, accurately corrects unsupported claims, and states the key safety point in plain language.'],
+lv:['Every claim marked and cited; corrections accurate; clear safety point.','Most claims marked; a correction is missing or unsourced.','Accepts the draft as written.'],
+fit:'You provide the AI draft; students verify it against sources you trust. It also teaches them to question AI-generated course material, including yours.'},
+
+{set:'async',from:'Pharmacy practice · patient counseling',title:'Replay and rewrite',pat:'Students practice with a simulated patient, then reflect on evidence from their own transcript.',
+look:['Your scan marked it automatable','Online asynchronous','Reflection journal'],
+before:'Reflect on your counseling practice this week. What went well, and what would you improve? 300 words.',
+after:'After your practice session with the simulated patient, paste two short excerpts from your transcript: one exchange that went well and one you’d redo. For each, name the counseling skill involved, explain what the patient’s response told you, and rewrite the exchange you’d redo. End by checking last week’s goal and setting one for next time.',
+steps:[['Name three or four counseling skills','for students to track, such as teach-back, open-ended questions, and checking for barriers.'],['Require transcript excerpts','as evidence in every entry. A reflection without them isn’t complete.'],['Swap one rubric row,','as shown below. The practice sessions themselves stay ungraded.']],
+rm:['Depth of reflection.','Thoughtfully discusses strengths and areas for growth.'],
+add:['Evidence-based reflection.','Uses transcript excerpts, names the skill, explains the patient’s cue, rewrites the exchange, and follows up on the previous goal.'],
+lv:['Excerpts, named skill, a workable rewrite, and the goal followed up.','Excerpts present, but the reflection is general or the rewrite is missing.','General reflection with no evidence from the session.'],
+fit:'The simulated patient is for practice; the journal is the graded thinking, anchored in the student’s own transcript. Use simulated patients only, never real patient information.'},
+
+{set:'async',from:'Education and policy analysis',title:'Flag, don’t fix',pat:'AI flags unclear writing; students decide and revise in their own words.',
+look:['Your scan marked it augmentable','Online asynchronous','Final paper where limited AI help is allowed'],
+before:'Submit your final policy analysis paper (2,500 words). You may use AI to flag unclear phrasing but not to rewrite text.',
+after:'Paste your finished draft into Claude with the prompt provided, which flags unclear phrasing without rewriting it. Submit your final paper with a short revision log: for five flags, quote the original sentence, show your revision, and give one line on why. If you kept a sentence as it was, say why.',
+steps:[['Give one fixed prompt.','“Flag sentences where meaning may be unclear and explain the issue. Do not suggest replacement wording.” Test it on your own writing first.'],['Require the revision log','alongside the paper. Five entries is enough.'],['Swap one rubric row,','as shown below.']],
+rm:['Clarity and mechanics.','Writing is clear and well organized.'],
+add:['Revision judgment.','Log entries show the student’s own wording, explain each choice, and improve clarity without changing the argument.'],
+lv:['Five entries in the student’s own words, with clear reasons.','Entries present; reasons thin or vague.','No log, or revisions read as AI-written.'],
+fit:'AI flags; students decide. The log is the disclosure: it makes the permitted AI use visible.'},
+
+{set:'async',from:'Education · learning theory and practice',title:'Theory meets reality',pat:'Students test an AI’s theory-based prediction against their own teaching context.',
+look:['Your scan marked it automatable','Online asynchronous','Summary paper or reflection journal'],
+before:'Summarize a current learning theory, such as cognitive load theory, and explain how it applies to teaching. 500 words.',
+after:'Ask Claude how cognitive load theory would shape one lesson you teach, plan, or have observed (prompt provided), and paste its answer. Then compare it with your learners: where did the prediction hold, where did they behave differently, and what does that say about the theory’s limits? Cite one course reading.',
+steps:[['Pick one theory per entry','and write a prompt that asks AI for a concrete prediction about a lesson.'],['Students pair the prediction','with specific observations from their own context.'],['Swap one rubric row,','as shown below.']],
+rm:['Explains the theory.','Accurately summarizes the theory and its applications.'],
+add:['Tests the theory in context.','Compares the AI’s prediction with specific observations and draws a supported conclusion about where the theory fits or falls short.'],
+lv:['Specific observations; the conclusion is tied to a reading.','The comparison is general or unsupported.','Restates the theory or the AI’s prediction.'],
+fit:'AI supplies a prediction; the student’s context tests it.'},
+
+{set:'async',from:'Education · qualitative research proposal',title:'Decision trail',pat:'Annotations show how each source shapes a design decision, not what it says.',
+look:['Your scan marked it automatable','Online asynchronous','Annotated bibliography or proposal stage'],
+before:'Submit an annotated bibliography of 10 sources for your qualitative research proposal. Each annotation summarizes the source in 150 words.',
+after:'Submit 10 sources. For each, write two sentences: what the source shows, and one decision it shapes in your design (question, sampling, data collection, or analysis). Add a 200-word decision memo on the choice you’re least sure of. You’ll discuss it in your methodological defense.',
+steps:[['Change the annotation ask','from “summarize” to “what decision does this shape?”'],['Add a short decision memo','at each stage that builds toward the proposal.'],['Swap one rubric row.','The memos become your questions for the defense.']],
+rm:['Summary quality.','Annotations accurately summarize each source.'],
+add:['Links sources to design decisions.','Each annotation names a specific design choice; the memo weighs the least certain choice against alternatives.'],
+lv:['Specific decisions throughout; the memo weighs alternatives.','Some annotations are still summary only.','Annotations are summaries.'],
+fit:'Students may use AI to find sources if they verify each one and disclose it. The decisions are theirs.'},
+
+{set:'async',from:'Anatomy and kinesiology for yoga therapy',title:'Show and explain',pat:'Students explain anatomy on a body in motion instead of listing it.',
+look:['Your scan marked it automatable','Online asynchronous','Slide deck or multimedia project'],
+before:'Create a slide presentation on the muscles involved in a chosen yoga pose, including origins, insertions, and actions.',
+after:'Record a 3-minute video of yourself moving into the pose, or narrate over the image provided. Pause at two moments and explain which muscles are working and why. Then give one cue you’d offer a client with limited hip mobility, and explain your choice.',
+steps:[['Shift from listing to explaining.','Ask for anatomy at specific moments in a movement.'],['Give a short checklist','of what to explain at each pause, so every submission covers the same ground.'],['Swap one rubric row.','Using the same row for every student makes your feedback consistent.']],
+rm:['Anatomical accuracy.','Lists correct origins, insertions, and actions.'],
+add:['Applies anatomy to movement.','Names the working muscles at each pause, explains why, and adapts a cue to the client’s limitation.'],
+lv:['Accurate at both pauses; the cue fits the limitation.','Accurate, but the cue is generic.','Lists anatomy without linking it to the movement.'],
+fit:'Students may use AI to study anatomy; the recorded explanation is their own. Offer the image option so no one has to appear on camera.'},
+
+{set:'hybrid',from:'Critical care and acute care pharmacotherapeutics · flipped',title:'The case changes',pat:'New patient data arrives during class, so a prepared answer has to be rethought live.',
+look:['Your scan marked it automatable','Online hybrid or flipped','Case scenario or care plan'],
+before:'Before class, work the case of a septic ICU patient and submit a pharmacotherapy plan. In class, we review the answers.',
+after:'Before class, draft an initial plan for the case; AI is allowed if you disclose it. In your breakout room, new information arrives every 15 minutes: lab results, a new allergy, worsening kidney function. Your team updates its plan each time and submits a one-paragraph decision memo on what changed and why.',
+steps:[['Write two or three case updates','that change the right answer, such as renal dosing, a culture result, or an allergy.'],['Release them live in breakout rooms.','Teams submit a short decision memo after each one.'],['Swap one rubric row,','as shown below. Grade the memos, not the pre-class draft.']],
+rm:['Plan accuracy.','The pre-class plan matches the answer key.'],
+add:['Adapts the plan.','Updates therapy correctly after each new finding and justifies the change with patient-specific data.'],
+lv:['Each update handled correctly, with patient-specific reasons.','Updates made, but reasons are generic or one is missed.','The plan stays the same as the pre-class draft.'],
+fit:'AI can help with the pre-class draft; the graded thinking happens live, when the case changes. Ask teams to disclose pre-class AI use.'},
+
+{set:'hybrid',from:'Pharmacy practice · patient counseling simulation',title:'Rehearse, then perform',pat:'Students practice with a simulated patient, then counsel a live patient played by the instructor.',
+look:['Your scan marked it automatable','Online hybrid','Counseling plan or recorded role-play'],
+before:'Write a counseling plan for a patient starting a new inhaler, covering technique, dosing, side effects, and follow-up.',
+after:'Practice with the simulated patient as often as you like. Then, in a 10-minute live session on Zoom, counsel a patient played by your instructor. The patient will raise one concern you haven’t practiced. Afterward, submit two sentences: what you changed between practice and the live session, and why.',
+steps:[['Keep simulator practice open and ungraded.','Students build confidence before the graded moment.'],['Schedule short live sessions.','Prepare three or four patient concerns to rotate. Ten minutes per student replaces grading a written plan.'],['Swap one rubric row','and score it during the session.']],
+rm:['Plan completeness.','Covers all required counseling points.'],
+add:['Counsels live.','Covers the key points, responds to the unplanned concern, and confirms understanding with teach-back.'],
+lv:['Handles the concern and confirms understanding.','Covers the points but deflects or misses the concern.','Recites points without responding to the patient.'],
+fit:'AI is the practice partner; the graded performance is live and human.'},
+
+{set:'hybrid',from:'Pharmacy practice · residency preparation',title:'Interview prep loop',pat:'AI helps students research and rehearse; the live interview and the verification are theirs.',
+look:['Your scan marked it automatable','Online hybrid','CV, cover letter, or career portfolio'],
+before:'Write a CV and cover letter for a residency program of your choice.',
+after:'Use Claude to research three residency programs and draft questions they’re likely to ask, then verify each program detail on the program’s own website. Practice answering with Claude as the interviewer. Then complete a 15-minute live mock interview with faculty. Submit your CV with a one-page prep log: what you verified, what you changed after practice, and one answer you rebuilt.',
+steps:[['Allow AI for research and practice,','and require students to verify every program detail on the program’s website.'],['Make the live mock interview','the graded performance.'],['Swap one rubric row,','as shown below.']],
+rm:['CV and letter quality.','Professional, complete, and error-free.'],
+add:['Interview readiness.','Answers live with specific examples, tailors answers using verified program details, and the prep log shows real revision.'],
+lv:['Specific examples, accurate program details, clear revisions.','Generic answers, or a program detail not verified.','Answers sound like rehearsed scripts with no specifics.'],
+fit:'AI is the research assistant and practice interviewer; verification and the interview stay human. The prep log is the disclosure.'},
+
+{set:'inperson',from:'Research literacy · building PubMed searches',title:'Show your search',pat:'Students submit and explain their search process, not just the articles they found.',
+look:['Your scan marked it automatable','In person','Search exercise or citation list'],
+before:'Find five articles on your topic using PubMed and submit the citations.',
+after:'In class, build a PubMed search for your clinical question. Submit your search log: the terms and MeSH headings you tried, the filters you used, and the number of results at each step. Then explain to a partner or the instructor one change that improved your results and one article you excluded, and why.',
+steps:[['Replace the citation list','with a search log template: terms, MeSH headings, filters, and result counts.'],['Add a two-minute explanation','to a partner or the instructor before students leave class.'],['Swap one rubric row,','as shown below.']],
+rm:['Citations.','Five relevant, correctly formatted citations.'],
+add:['Search strategy.','The log shows logical revisions, uses MeSH headings and filters well, and justifies an inclusion or exclusion.'],
+lv:['Clear revisions with reasons; a justified exclusion.','Log present, but changes are unexplained.','Final citations only, with no search trail.'],
+fit:'Students may ask AI to suggest search terms if they log each suggestion and test it. The judgment about what works is theirs.'},
+
+{set:'inperson',from:'Research literacy · evidence verification and critical appraisal',title:'Spot the slip',pat:'Students check a flawed AI summary of a study against the paper itself.',
+look:['Your scan marked it automatable','In person','Critical appraisal or article review'],
+before:'Read the assigned trial and write a one-page critical appraisal using the CASP checklist.',
+after:'You’ll get an AI-written summary of the trial we read, and it contains errors. In small groups, check it against the paper and find each claim the paper doesn’t support, such as a wrong sample size, an overstated finding, or a missing limitation. Each group presents one error and what the summary should have said.',
+steps:[['Generate an AI summary of a paper you assign.','Plant three or four errors and keep a list as your answer key.'],['Students verify in class','against the full text, then discuss as a group.'],['Swap one rubric row,','as shown below.']],
+rm:['Appraisal completeness.','Addresses every checklist item.'],
+add:['Verifies against the source.','Finds the errors, cites the passage in the paper, and explains how each would mislead a reader.'],
+lv:['Most errors found, each with its section of the paper cited.','Errors found but not tied to the paper.','Accepts the summary as accurate.'],
+fit:'You create the flawed AI summary; students practice a skill they’ll need whenever AI summarizes research for them.'},
+
+{set:'inperson',from:'Undergraduate physics · simulation labs',title:'Predict first',pat:'Students commit to a prediction before running the simulation, then explain the gap.',
+look:['Your scan marked it automatable','In person','Simulation lab or lab worksheet'],
+before:'Use the projectile motion simulation to vary launch angle and speed. Record your data and describe the relationship.',
+after:'Before you open the simulation, write a prediction: how will range change as the launch angle goes from 30° to 60°, and why? Run it. Then explain the gap between your prediction and the results, and choose one new parameter to test, such as air resistance, with a prediction of its own.',
+steps:[['Collect a written prediction','before students run the simulation.'],['Require an explanation of the gap','and a follow-up test the student chooses.'],['Swap one rubric row,','as shown below.']],
+rm:['Data and description.','Records data and states the relationship.'],
+add:['Prediction and explanation.','Makes a reasoned prediction, explains the difference from the results using physics principles, and designs a sensible follow-up test.'],
+lv:['Reasoned prediction, principled explanation, sound follow-up.','The explanation restates the results without principles.','No prediction, or one written after the run.'],
+fit:'Students may use AI to review concepts afterward, but the prediction is collected first, in their own words.'},
+
+{set:'inperson',from:'Undergraduate biology and biochemistry · research review',title:'Checkpoint review',pat:'A long review is built in checkpoints and ends with a short conversation.',
+look:['Your scan marked it automatable','In person','Research paper or literature review'],
+before:'Write a comprehensive review (3,000 words) of the latest research in any area of biology or biochemistry.',
+after:'Build your review in three checkpoints. First, a source map: 10 recent papers grouped by theme, each one you’ve opened and read. Second, a short memo on the field’s main unresolved question and which papers disagree. Third, your full review, followed by a 5-minute conversation with your instructor about one claim in it.',
+steps:[['Split the paper into checkpoints','with brief feedback on each.'],['Require source verification.','Every citation must be a paper the student opened; AI tools can invent references.'],['Add the short conversation at the end','and swap one rubric row, as shown below.']],
+rm:['Comprehensiveness.','Covers the topic thoroughly.'],
+add:['Synthesis and command.','Identifies where findings disagree, supports claims with verified sources, and explains one claim in conversation without notes.'],
+lv:['Clear synthesis; explains and defends the claim in conversation.','Summarizes papers one at a time; a partial explanation.','Can’t explain the claim, or citations can’t be verified.'],
+fit:'Students may use AI to find and organize sources if they verify every citation and disclose it.'},
+
+{set:'inperson',from:'Introduction to health sciences · case-based practice',title:'Write the case',pat:'Students write a case question and explain every wrong answer, instead of only answering.',
+look:['Your scan marked it automatable','In person','Practice questions or case quizzes'],
+before:'Answer 10 case-based practice questions about common healthcare scenarios.',
+after:'In pairs, write one short healthcare scenario and a multiple-choice question about it. For each wrong answer, explain why a student might choose it and why it’s wrong. Swap with another pair, answer their question, and give one suggestion to improve it.',
+steps:[['Model one scenario and question,','including the reasons behind each wrong answer.'],['Pairs write, swap, and review in class.','If students draft a scenario with AI, they check it for accuracy and stereotypes and say so.'],['Swap one rubric row,','as shown below.']],
+rm:['Accuracy.','Answers the practice questions correctly.'],
+add:['Builds and explains a case.','The scenario is realistic and accurate, the correct answer is justified, and each wrong answer has a plausible reason and a clear explanation.'],
+lv:['A realistic case, with every wrong answer explained.','The case works, but wrong answers are weak or unexplained.','The answer is ambiguous or the scenario is inaccurate.'],
+fit:'Students may use AI to draft a scenario if they check it and disclose it. Explaining the wrong answers is the graded thinking.'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const cab=$('cab'),deck=$('deck'),tabs=$('tabs');
+let cur='async',idx=0;
+const valid=h=>Object.keys(S).includes(h);
+const fromHash=()=>{const h=location.hash.slice(1);if(valid(h))return h;try{const s=localStorage.getItem('pcl-drawer');if(valid(s))return s}catch(e){}return 'async'};
+
+const cardHTML=(c,i)=>`<article class="card" id="card-${i}" aria-label="${esc(c.title)}">
+<div class="chead"><p class="from">${esc(c.from)}</p><h3>${esc(c.title)}</h3><p class="pat">${esc(c.pat)}</p></div>
+<div class="act"><button type="button" data-print="${i}">Print this card</button><button type="button" data-copy="${i}">Copy rubric row</button></div>
+<div class="look"><p>Look here if</p><div class="pills">${c.look.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>
+<div class="pair"><div class="box"><p class="lab">Original assessment</p><p class="txt">${esc(c.before)}</p></div><div class="box new"><p class="lab">Redesigned assessment</p><p class="txt">${esc(c.after)}</p></div></div>
+<h4>Adapt it to your assessment</h4><ol class="steps">${c.steps.map((s,j)=>`<li><b>${j+1}</b><span><strong>${esc(s[0])}</strong> ${esc(s[1])}</span></li>`).join('')}</ol>
+<h4>The rubric row swap</h4><div class="pair"><div class="box"><p class="lab">Remove this row</p><p style="margin:0;font-size:15px"><strong>${esc(c.rm[0])}</strong> ${esc(c.rm[1])}</p></div><div class="box new"><p class="lab">Add this row (same points)</p><p style="margin:0;font-size:15px"><strong>${esc(c.add[0])}</strong> ${esc(c.add[1])}</p></div></div>
+<div class="lv">${['Full credit','Partial','Not yet'].map((l,j)=>`<div><span>${l}</span>${esc(c.lv[j])}</div>`).join('')}</div>
+<p class="fit"><strong>Where AI fits:</strong> ${esc(c.fit)}</p></article>`;
+
+const inDrawer=()=>cards.filter(c=>c.set===cur);
+
+function renderCab(){
+  cab.innerHTML=Object.entries(S).map(([k,v])=>`<button type="button" class="drawer" data-k="${k}" aria-pressed="${k===cur}"><span class="tag">${esc(v.name)}<small>${cards.filter(c=>c.set===k).length} cards</small></span><span class="handle" aria-hidden="true"></span></button>`).join('');
+}
+function renderDrawer(){
+  const list=inDrawer();
+  $('trayTitle').textContent=S[cur].name;
+  tabs.innerHTML=list.map((c,i)=>`<button type="button" role="tab" data-i="${i}" aria-current="${i===idx}">${esc(c.title)}</button>`).join('');
+  deck.innerHTML=list.map((c,i)=>cardHTML(c,i)).join('');
+  deck.scrollLeft=0;idx=0;sync();
+}
+function sync(){
+  const n=inDrawer().length;
+  $('count').textContent=`Card ${idx+1} of ${n}`;
+  $('prev').disabled=idx===0;$('next').disabled=idx===n-1;
+  tabs.querySelectorAll('button').forEach((b,i)=>{b.setAttribute('aria-current',i===idx);if(i===idx)b.scrollIntoView({block:'nearest',inline:'nearest'})});
+}
+function go(i){const n=inDrawer().length;idx=Math.max(0,Math.min(n-1,i));const el=$('card-'+idx);if(el)deck.scrollTo({left:el.offsetLeft-deck.offsetLeft,behavior:'smooth'});const tr=document.querySelector('.tray');if(tr.getBoundingClientRect().top<0)tr.scrollIntoView({behavior:'smooth'});sync()}
+function open(k){cur=k;try{localStorage.setItem('pcl-drawer',k)}catch(e){}if(location.hash.slice(1)!==k)history.replaceState(null,'','#'+k);renderCab();renderDrawer()}
+
+cab.addEventListener('click',e=>{const b=e.target.closest('.drawer');if(b&&b.dataset.k!==cur)open(b.dataset.k)});
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+$('prev').addEventListener('click',()=>go(idx-1));
+$('next').addEventListener('click',()=>go(idx+1));
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1)});
+let st;deck.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const w=deck.clientWidth+20;const i=Math.round(deck.scrollLeft/w);if(i!==idx){idx=i;sync()}},80)});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(valid(h)&&h!==cur)open(h)});
+
+const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1800)};
+deck.addEventListener('click',async e=>{
+  const p=e.target.closest('[data-print]'),c=e.target.closest('[data-copy]');
+  if(p){const card=$('card-'+p.dataset.print);card.classList.add('pick');document.body.classList.add('one');
+    const done=()=>{document.body.classList.remove('one');card.classList.remove('pick');window.removeEventListener('afterprint',done)};
+    window.addEventListener('afterprint',done);try{window.print()}catch(err){done();toast('Printing isn’t available here')}}
+  if(c){const x=inDrawer()[+c.dataset.copy];const text=`${x.add[0]} ${x.add[1]}\nFull credit: ${x.lv[0]}\nPartial: ${x.lv[1]}\nNot yet: ${x.lv[2]}`;
+    try{await navigator.clipboard.writeText(text);toast('Rubric row copied')}catch(err){toast('Copy isn’t available here')}}
+});
+
+cur=fromHash();renderCab();renderDrawer();
+}
+</script>
+</body>
+</html>
